@@ -67,6 +67,7 @@ import {
   habitCompletionStreak,
   formatCompletionRate,
 } from "./habitCalendar.js";
+import { gymWeekStreak, gymWeekStreakLabel } from "./gymWeekStreak.js";
 import { CalendarViewMenu, CalendarSpanToggle, YearHabitGrid, HabitDayCell, HabitMonthLegend, ActivityHeatLegend, ActivityHeatDay, SingleHabitDayCell, SingleHabitLegend } from "./TrackedHabitMonth.jsx";
 import { ProgressTab } from "./ProgressTab.jsx";
 
@@ -6473,7 +6474,8 @@ export default function App() {
               <div style={{ padding: "0 14px", display: "flex", flexDirection: "column", gap: 9 }}>
                 {selH.map(function (habit) {
                   var done = isCompOn(habit.id, selDay),
-                    streak = getStreak(habit.id),
+                    isGymHabit = habit.icon === ICON_GYM,
+                    streak = isGymHabit ? gymWeekStreak(comp[habit.id] || {}, tk) : getStreak(habit.id),
                     wp = getWP(habit.id),
                     pop = justChk[habit.id],
                     gymOrphan = gym && habit.id === gym.id && done && !workoutLogHasDetails(logs[selDay]),
@@ -6571,7 +6573,7 @@ export default function App() {
                       </div>
                       <div style={{ textAlign: "right", flexShrink: 0, minWidth: 44 }}>
                         <div style={{ fontSize: 20, fontWeight: 700, color: done ? C.gd : C.text, fontFamily: "'DM Serif Display',serif", lineHeight: 1 }}>{streak}</div>
-                        <div style={{ fontSize: 10, color: C.muted, marginTop: 1 }}>streak</div>
+                        <div style={{ fontSize: 10, color: C.muted, marginTop: 1 }}>{isGymHabit ? gymWeekStreakLabel(streak) : "streak"}</div>
                         <div style={{ fontSize: 10, color: C.muted }}>
                           {wp.c}/{wp.t} wk
                         </div>
